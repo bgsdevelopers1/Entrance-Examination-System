@@ -94,6 +94,7 @@ class User
         Session::set('name', (string) $value['name']);
         Session::set('email', (string) $value['email']);
         Session::set('userRole', (string) ($value['role'] ?? 'student'));
+        session_write_close();
         echo 'success';
     }
 

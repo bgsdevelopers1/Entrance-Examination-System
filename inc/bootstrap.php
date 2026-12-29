@@ -21,7 +21,7 @@ if (isset($_GET['action'])) {
     $action = validate_allowed_route((string) $_GET['action'], ['logout'], '');
     if ($action === 'logout') {
         Session::destroy();
-        header('Location: index.php');
+        header('Location: ' . Session::appUrl('index.php'));
         exit();
     }
 }

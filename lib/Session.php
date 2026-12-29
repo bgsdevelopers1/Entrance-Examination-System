@@ -30,6 +30,26 @@ class Session
         }
     }
 
+    public static function adminUrl(string $page): string
+    {
+        $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/admin/index.php'));
+        $scriptDir = rtrim($scriptDir, '/');
+        if (!str_ends_with($scriptDir, '/admin')) {
+            $scriptDir .= '/admin';
+        }
+        return $scriptDir . '/' . ltrim($page, '/');
+    }
+
+    public static function appUrl(string $page): string
+    {
+        $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+        $scriptDir = rtrim($scriptDir, '/');
+        if (str_ends_with($scriptDir, '/admin')) {
+            $scriptDir = substr($scriptDir, 0, -6);
+        }
+        return ($scriptDir === '' ? '' : $scriptDir) . '/' . ltrim($page, '/');
+    }
+
     public static function checkAdminSession(): void
     {
         self::init();
@@ -37,7 +57,7 @@ class Session
         $role = self::get('adminRole');
         if (!$isAdmin || !in_array($role, ['admin', 'staff'], true)) {
             self::destroy();
-            header('Location: login.php');
+            header('Location: ' . self::adminUrl('login.php'));
             exit();
         }
     }
@@ -48,7 +68,7 @@ class Session
         $isAdmin = self::get('adminLogin') === true;
         $role = self::get('adminRole');
         if ($isAdmin && in_array($role, ['admin', 'staff'], true)) {
-            header('Location: index.php');
+            header('Location: ' . self::adminUrl('index.php'));
             exit();
         }
     }
@@ -60,7 +80,7 @@ class Session
         $userId = (int) self::get('userid');
         if (!$isUser || $userId <= 0) {
             self::destroy();
-            header('Location: index.php');
+            header('Location: ' . self::appUrl('index.php'));
             exit();
         }
     }
@@ -69,7 +89,7 @@ class Session
     {
         self::init();
         if (self::get('login') === true && (int) self::get('userid') > 0) {
-            header('Location: exam.php');
+            header('Location: ' . self::appUrl('exam.php'));
             exit();
         }
     }

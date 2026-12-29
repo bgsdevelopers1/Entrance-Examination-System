@@ -13,7 +13,7 @@ if (isset($_GET['action'])) {
     $action = validate_allowed_route((string) $_GET['action'], ['logout'], '');
     if ($action === 'logout') {
         Session::destroy();
-        header('Location: login.php');
+        header('Location: ' . Session::adminUrl('login.php'));
         exit();
     }
 }

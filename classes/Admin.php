@@ -27,7 +27,7 @@ class Admin
         }
 
         $value = $this->db->selectOne(
-            'SELECT adminId, adminUser, adminPass, role FROM tbl_admin WHERE adminUser = ? LIMIT 1',
+            'SELECT adminId, adminUser, adminPass, role FROM tbl_admin WHERE LOWER(adminUser) = LOWER(?) LIMIT 1',
             [$adminUser]
         );
 
@@ -42,7 +42,9 @@ class Admin
             Session::set('adminUser', (string) $value['adminUser']);
             Session::set('adminId', (int) $value['adminId']);
             Session::set('adminRole', $role);
-            header('Location: index.php');
+            session_write_close();
+
+            header('Location: ' . Session::adminUrl('index.php'));
             exit();
         }
 

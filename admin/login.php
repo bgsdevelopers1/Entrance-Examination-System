@@ -3,12 +3,19 @@ $isAdminLoginPage = true;
 require_once __DIR__ . '/inc/bootstrap.php';
 require_once __DIR__ . '/../classes/Admin.php';
 
-$ad = new Admin();
 $adminData = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    require_csrf();
-    $adminData = $ad->getAdminData($_POST);
+    if (!verify_csrf()) {
+        $adminData = "<span class='error'>Session expired or invalid security token. Please try again.</span>";
+    } else {
+        try {
+            $ad = new Admin();
+            $adminData = $ad->getAdminData($_POST);
+        } catch (Throwable $e) {
+            $adminData = "<span class='error'>Login service error: " . e($e->getMessage()) . "</span>";
+        }
+    }
 }
 
 include __DIR__ . '/inc/loginheader.php';
@@ -16,16 +23,16 @@ include __DIR__ . '/inc/loginheader.php';
 <div class="main">
 <h1>Admin Login</h1>
 <div class="adminlogin">
-	<form action="" method="post">
+	<form action="<?php echo e(Session::adminUrl('login.php')); ?>" method="post">
 		<?php echo csrf_field(); ?>
 		<table>
 			<tr>
 				<td>Username</td>
-				<td><input type="text" name="adminUser" required /></td>
+				<td><input type="text" name="adminUser" autocomplete="username" required /></td>
 			</tr>
 			<tr>
 				<td>Password</td>
-				<td><input type="password" name="adminPass" required /></td>
+				<td><input type="password" name="adminPass" autocomplete="current-password" required /></td>
 			</tr>
 			<tr>
 				<td></td>
