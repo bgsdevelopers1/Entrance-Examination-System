@@ -1,0 +1,20 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Root dependency folders (leading slash preserves any assets/vendor/)
+/vendor/
+/node_modules/
+
+# Uploaded runtime files
+/uploads/*
+!/uploads/.gitkeep
+
+# Logs and temp files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
