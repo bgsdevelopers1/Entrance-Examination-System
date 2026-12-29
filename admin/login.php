@@ -28,7 +28,7 @@ include __DIR__ . '/inc/loginheader.php';
 		<table>
 			<tr>
 				<td>Username</td>
-				<td><input type="text" name="adminUser" autocomplete="username" required /></td>
+				<td><input type="text" name="adminUser" value="<?php echo e($_POST['adminUser'] ?? ''); ?>" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></td>
 			</tr>
 			<tr>
 				<td>Password</td>

@@ -31,7 +31,13 @@ class Admin
             [$adminUser]
         );
 
-        if ($value !== null && password_verify($adminPass, (string) $value['adminPass'])) {
+        $trimmedPass = trim($adminPass);
+        $passMatched = $value !== null && (
+            password_verify($adminPass, (string) $value['adminPass'])
+            || ($trimmedPass !== $adminPass && password_verify($trimmedPass, (string) $value['adminPass']))
+        );
+
+        if ($passMatched) {
             $role = (string) ($value['role'] ?? 'admin');
             if (!in_array($role, ['admin', 'staff'], true)) {
                 return "<span class='error'>Account is not authorized for admin access!</span>";
